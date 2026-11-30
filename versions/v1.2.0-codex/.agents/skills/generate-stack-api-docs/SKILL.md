@@ -34,11 +34,22 @@ Use these sections in order.
    distinct from confirmed URLs.
 2. **Route index**. Include method, exact path, Serverless function key, and gateway authorization. Add a stage column
    when availability differs. Resolve handler filenames and verify exports during discovery.
-3. **API details**. Put each route in one table row with path parameters, query parameters, JSON body, and behavior and
-   responses. Mark required and optional inputs, defaults, custom headers, validation, permissions, ownership, and known
-   side effects. Use source links when schemas or projections are substantial. Keep any shared request syntax with this
-   table.
-4. **Curl commands**. Provide one labeled, standalone command per route. Use the stage’s `BASE_URL`, a placeholder
+3. **API details**. Put each route in one table row with path parameters, query parameters, JSON body, JSON body
+   example, and behavior and responses. Use an inline, valid JSON example for each route that takes a JSON body,
+   including routes where the body is optional. Use an em dash for routes without a request body. Match the curl
+   payload, representing dynamic numeric values such as versions with a sample number and explaining what value to
+   substitute. Mark required and optional inputs, defaults, custom headers, validation, permissions, ownership, and
+   known side effects. Use source links when schemas or projections are substantial.
+4. **Query parameters**. When routes accept query parameters, document each route’s supported fields, types, required
+   values, defaults, interactions, and examples. Describe shared syntax once and link to the route-specific options from
+   API details. Distinguish accepted inputs from options that are ignored or unsupported by the handler or repository.
+5. **Zod schemas**. Map every route to its actual path, query, and JSON body validators, plus Zod schemas applied to
+   returned data where present. Link each symbol to its declaration or the package entry point for a dependency parser.
+   Trace runtime parsing through services and middleware, including composed schemas, transforms, fallback branches, and
+   repository scope checks. Include source excerpts for local and workspace request schemas, deduplicated within each
+   stack. Use an em dash where no Zod schema applies. Identify returned-data schemas as repository or service validation
+   when the HTTP wrapper only serializes the result.
+6. **Curl commands**. Provide one labeled, standalone command per route. Use the stage’s `BASE_URL`, a placeholder
    token, URL-encoded path and query values, and schema-valid sample JSON with the appropriate content type where a body
    is required. Label stage restrictions and use placeholders for existing records, versions, and sensitive values. Keep
    real tokens, credentials, and account data out of the docs.
@@ -49,6 +60,8 @@ services. Refresh stale entries when registrations change. Keep edits limited to
 ## Verify coverage
 
 Reconcile each route index with its effective registrations by function key, HTTP method, and path. Check that the
-details table and curl examples cover the same routes, stage conditions, and required inputs. Check shell syntax locally
-without making live requests. Review relative links, duplicate method/path pairs, and whitespace. Report generated
-paths, route counts, and unresolved routes or base URLs.
+details and Zod tables and curl examples cover the same routes, stage conditions, and required inputs. Verify schema
+links and excerpts against the declarations and their runtime call sites. Parse the table’s body examples as JSON and
+verify that they match the curl payloads after substituting sample values. Check shell syntax locally without making
+live requests. Review relative links, duplicate method/path pairs, and whitespace. Report generated paths, route counts,
+and unresolved routes or base URLs.
