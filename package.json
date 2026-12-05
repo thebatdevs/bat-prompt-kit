@@ -10,6 +10,8 @@
     "check": "vp check apps package.json pnpm-workspace.yaml vite.config.ts tsconfig.json",
     "test": "pnpm --filter './apps/*' run test",
     "format": "vp fmt .",
+    "audit:skills": "node scripts/audit-skills.mjs",
+    "sync:skills": "node scripts/sync-skills.mjs",
     "prepare": "vp config"
   },
   "keywords": [],
